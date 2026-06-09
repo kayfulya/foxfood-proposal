@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Reels-машина для Fox Food Xplorer</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --c-paper:      #f3ead3;
+    --c-paper-2:    #ebdfbf;
+    --c-paper-3:    #ddcd9d;
+    --c-navy:       #14213d;
+    --c-navy-soft:  #25324f;
+    --c-gold:       #c9a35f;
+    --c-gold-soft:  #b89055;
+    --c-gold-pale:  #e6d6a6;
+    --c-green:      #2d7a3e;
+    --c-green-soft: #4a9a5e;
+    --c-green-dark: #1e5a2c;
+    --c-green-pale: #c5e0c5;
+    --c-line:       rgba(20,33,61,0.18);
+    --c-line-soft:  rgba(20,33,61,0.07);
+    --font-sans:    'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif:   'Cormorant Garamond', Georgia, serif;
+    --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.reveal-viewport { background: var(--c-paper); }
+
+.reveal {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--c-navy);
+}
+.reveal section {
+    text-align: left;
+    height: 100%;
+    width: 100%;
+    padding: 56px 76px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(var(--c-line-soft) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, var(--c-line-soft) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(var(--c-line-soft) 1px, transparent 1px) 0 0 / 128px 128px,
+        linear-gradient(90deg, var(--c-line-soft) 1px, transparent 1px) 0 0 / 128px 128px,
+        radial-gradient(ellipse at 25% 15%, var(--c-paper) 0%, var(--c-paper-2) 100%);
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+    font-family: var(--font-sans); font-weight: 800; color: var(--c-navy);
+    text-transform: none; letter-spacing: -0.018em; line-height: 1.04; margin: 0 0 0.4em 0;
+}
+.reveal h1 { font-size: 3.4em; font-weight: 900; }
+.reveal h2 { font-size: 2.0em; font-weight: 800; }
+.reveal h3 { font-size: 1.15em; font-weight: 700; color: var(--c-navy-soft); }
+.reveal p { line-height: 1.5; }
+.reveal strong { color: var(--c-navy); font-weight: 700; }
+.reveal em {
+    color: var(--c-green); font-style: italic;
+    font-family: var(--font-serif); font-weight: 500; font-size: 1.06em;
+}
+
+.eyebrow {
+    display: inline-block; font-family: var(--font-mono); font-size: 0.5em;
+    font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--c-green); border-top: 2px solid var(--c-gold);
+    padding-top: 0.7em; margin-bottom: 1.2em;
+}
+
+.case-meta {
+    position: absolute; top: 30px; left: 76px; right: 76px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--c-navy-soft); opacity: 0.7;
+    border-bottom: 1px solid var(--c-line); padding-bottom: 8px;
+}
+.case-meta .left::before { content: '— '; color: var(--c-gold); }
+.case-meta .right::after { content: ' —'; color: var(--c-gold); }
+
+.footer-line {
+    position: absolute; bottom: 28px; left: 76px; right: 76px;
+    display: flex; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--c-navy-soft); opacity: 0.55;
+    border-top: 1px solid var(--c-line-soft); padding-top: 8px;
+}
+
+.tagline {
+    font-family: var(--font-serif); font-style: italic; color: var(--c-navy-soft);
+    font-size: 0.95em; line-height: 1.36; margin-top: 0.4em; max-width: 880px;
+}
+
+/* ============ TITLE SLIDE ============ */
+.title-slide {
+    display: flex; flex-direction: column; justify-content: flex-start; padding-top: 70px;
+}
+.title-slide .hero-banner { width: 100%; height: 140px; margin-bottom: 22px; position: relative; }
+.title-slide h1 { font-size: 3.8em; line-height: 0.96; margin: 0.06em 0; }
+.title-slide .subtitle {
+    font-family: var(--font-serif); font-style: italic; font-size: 1.32em;
+    color: var(--c-navy-soft); max-width: 820px; margin: 0.4em 0 1.3em 0; line-height: 1.3;
+}
+.title-slide .meta {
+    font-family: var(--font-mono); font-size: 0.5em; letter-spacing: 0.26em;
+    text-transform: uppercase; color: var(--c-green); font-weight: 600;
+    border-top: 2px solid var(--c-gold); padding-top: 0.8em; width: 360px;
+}
+
+/* ============ SECTION DIVIDER ============ */
+.section-divider {
+    background: var(--c-green-dark) !important; color: var(--c-paper);
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: flex-start; padding: 60px 80px !important;
+}
+.section-divider::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 32px 32px;
+    pointer-events: none;
+}
+.section-divider .num {
+    font-family: var(--font-serif); font-style: italic; font-size: 1.3em;
+    color: var(--c-gold-pale); letter-spacing: 0.05em;
+}
+.section-divider h1 {
+    color: var(--c-paper); font-size: 5.2em; margin-top: 0.08em;
+    z-index: 2; position: relative; line-height: 0.96;
+}
+.section-divider .lede {
+    color: var(--c-green-pale); font-family: var(--font-serif); font-style: italic;
+    font-size: 1.35em; max-width: 760px; margin-top: 0.4em;
+    z-index: 2; position: relative; line-height: 1.32;
+}
+.section-divider .roman-cnr {
+    position: absolute; top: 30px; right: 56px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.26em;
+    color: var(--c-gold-pale); opacity: 0.7;
+}
+
+/* ============ QUOTE SLIDE ============ */
+.quote-slide {
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center;
+}
+.quote-slide blockquote {
+    border: none; background: none; font-family: var(--font-serif);
+    font-style: italic; font-size: 2.2em; line-height: 1.26;
+    color: var(--c-navy); max-width: 940px; margin: 0;
+    box-shadow: none; padding: 0; font-weight: 500;
+}
+.quote-slide blockquote::before {
+    content: '«'; color: var(--c-gold); font-size: 1.6em;
+    vertical-align: -0.2em; margin-right: 0.05em; font-weight: 700;
+}
+.quote-slide blockquote::after {
+    content: '»'; color: var(--c-gold); font-size: 1.6em;
+    vertical-align: -0.2em; font-weight: 700;
+}
+.quote-slide .attr {
+    font-family: var(--font-mono); font-size: 0.5em; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--c-green); font-weight: 600;
+    margin-top: 1.8em; border-top: 2px solid var(--c-gold); padding-top: 0.7em;
+}
+.quote-slide .fix-it {
+    font-family: var(--font-sans); font-size: 0.6em; font-weight: 800;
+    color: var(--c-green); background: rgba(45,122,62,0.1);
+    border: 2px solid var(--c-green); border-radius: 8px;
+    padding: 10px 28px; margin-top: 1em; letter-spacing: 0.05em;
+}
+
+/* ============ PROBLEM CARDS ============ */
+.problem-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 1em;
+}
+.problem-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 14px; padding: 24px 22px; box-shadow: 6px 6px 0 var(--c-green);
+    position: relative;
+}
+.problem-card .p-num {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em;
+    color: var(--c-green); margin-bottom: 8px; text-transform: uppercase;
+}
+.problem-card .p-title { font-size: 1.1em; font-weight: 800; color: var(--c-navy); line-height: 1.25; margin-bottom: 6px; }
+.problem-card .p-quote {
+    font-family: var(--font-serif); font-style: italic; font-size: 0.7em;
+    color: var(--c-navy-soft); line-height: 1.4; margin-bottom: 8px;
+    padding: 8px 12px; background: var(--c-paper-2); border-radius: 6px;
+    border-left: 3px solid var(--c-line);
+}
+.problem-card .p-fix {
+    font-size: 0.72em; color: var(--c-green); line-height: 1.4;
+    border-top: 1px solid var(--c-line); padding-top: 8px;
+}
+
+/* ============ ICON CARDS ============ */
+.icon-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 0.5em;
+}
+.icon-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 14px; padding: 22px 20px; box-shadow: 6px 6px 0 var(--c-gold);
+    text-align: center;
+}
+.icon-card .ic-icon {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--c-green);
+    margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
+}
+.icon-card .ic-icon svg { width: 30px; height: 30px; color: var(--c-paper); }
+.icon-card .ic-title { font-size: 0.92em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 6px; }
+.icon-card .ic-desc { font-size: 0.7em; color: var(--c-navy-soft); line-height: 1.4; }
+
+/* ============ STEP CARDS ============ */
+.step-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 0.5em;
+}
+.step {
+    display: flex; gap: 18px; background: var(--c-paper);
+    border: 2px solid var(--c-navy); border-radius: 14px;
+    padding: 20px 22px; box-shadow: 5px 5px 0 var(--c-gold);
+}
+.step .sn {
+    font-family: var(--font-serif); font-style: italic; font-size: 3em;
+    line-height: 0.85; color: var(--c-green); font-weight: 600;
+    width: 56px; flex-shrink: 0;
+}
+.step .sb strong { display: block; font-size: 0.9em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 4px; }
+.step .sb span { font-size: 0.7em; color: var(--c-navy-soft); line-height: 1.4; }
+
+/* ============ BIG STAT ============ */
+.big-stat { text-align: center; margin: 0.6em 0; }
+.big-stat .pct {
+    font-family: var(--font-sans); font-size: 7em; font-weight: 900;
+    color: var(--c-green); line-height: 0.9;
+}
+.big-stat .pct-label {
+    font-family: var(--font-serif); font-style: italic; font-size: 1.3em;
+    color: var(--c-navy-soft); margin-top: 0.2em;
+}
+
+/* ============ COMPARISON ============ */
+.compare-duo {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 0.6em;
+}
+.compare-box {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 14px; padding: 22px 26px; box-shadow: 6px 6px 0 var(--c-green);
+}
+.compare-box.alt { box-shadow: 6px 6px 0 var(--c-gold); }
+.compare-box .c-label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--c-green); margin-bottom: 10px;
+}
+.compare-box.alt .c-label { color: var(--c-gold-soft); }
+.compare-box .c-big {
+    font-size: 0.95em; font-weight: 800; color: var(--c-navy); line-height: 1.28; margin-bottom: 8px;
+}
+.compare-box .c-sub {
+    font-size: 0.72em; color: var(--c-navy-soft); line-height: 1.45;
+}
+
+/* ============ PLATFORM ROW ============ */
+.platform-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 0.5em; border: 2px solid var(--c-navy); border-radius: 14px;
+    overflow: hidden; box-shadow: 6px 6px 0 var(--c-green);
+}
+.plat-item {
+    background: var(--c-paper); padding: 28px 14px; text-align: center;
+    border-right: 1px solid var(--c-line);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+}
+.plat-item:last-child { border-right: none; }
+.plat-item .pi-icon {
+    width: 50px; height: 50px; border-radius: 14px; background: var(--c-green);
+    display: flex; align-items: center; justify-content: center;
+}
+.plat-item .pi-icon svg { width: 28px; height: 28px; color: var(--c-paper); }
+.plat-item .pi-name { font-size: 0.92em; font-weight: 800; color: var(--c-navy); }
+
+/* ============ INSIGHT BAR ============ */
+.insight {
+    margin-top: 20px; background: var(--c-navy); color: var(--c-paper);
+    border-radius: 10px; padding: 18px 26px; font-size: 0.68em; line-height: 1.5;
+    border: 2px solid var(--c-navy); box-shadow: 6px 6px 0 var(--c-gold);
+}
+.insight .label {
+    font-family: var(--font-mono); color: var(--c-gold); font-weight: 600;
+    margin-right: 0.6em; letter-spacing: 0.15em; text-transform: uppercase; font-size: 0.85em;
+}
+.insight.green-bar { box-shadow: 6px 6px 0 var(--c-green); }
+.insight.green-bar .label { color: var(--c-green-pale); }
+
+/* ============ DELIVERABLES ============ */
+.delivery-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 0.4em;
+}
+.del-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 12px; padding: 18px 22px; box-shadow: 5px 5px 0 var(--c-gold);
+    display: flex; gap: 16px;
+}
+.del-card .di {
+    width: 52px; height: 52px; border-radius: 12px; background: var(--c-green);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.del-card .di svg { width: 30px; height: 30px; }
+.del-card .dt strong { display: block; font-size: 0.92em; font-weight: 800; color: var(--c-navy); line-height: 1.2; margin-bottom: 4px; }
+.del-card .dt span { font-size: 0.7em; color: var(--c-navy-soft); line-height: 1.42; }
+
+.from-you {
+    margin-top: 16px; background: var(--c-paper-2); border: 2px solid var(--c-navy);
+    border-radius: 12px; padding: 14px 22px; box-shadow: 5px 5px 0 var(--c-green);
+}
+.from-you .label {
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--c-green); margin-bottom: 8px;
+}
+.from-you ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.from-you li { font-size: 0.72em; line-height: 1.35; padding-left: 14px; position: relative; color: var(--c-navy); }
+.from-you li::before { content: ''; position: absolute; left: 0; top: 8px; width: 8px; height: 1px; background: var(--c-gold); }
+
+/* ============ CASE GALLERY ============ */
+.case-gallery {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 0.3em;
+}
+.case-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 12px; overflow: hidden; box-shadow: 5px 5px 0 var(--c-green);
+    text-align: center;
+}
+.case-card img {
+    width: 100%; height: 220px; object-fit: cover; display: block;
+    border-bottom: 1px solid var(--c-line);
+}
+.case-card .c-cap {
+    font-size: 0.58em; font-weight: 700; color: var(--c-navy); padding: 8px 6px; line-height: 1.25;
+}
+.case-card .c-stat {
+    font-size: 0.5em; color: var(--c-green); font-weight: 600; padding: 0 6px 8px; line-height: 1.3;
+}
+.case-card.wide { grid-column: span 2; }
+.case-card.wide img { height: 200px; }
+
+.case-mega {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 0.3em;
+}
+.case-mega .cm-left {
+    display: flex; flex-direction: column; gap: 10px;
+}
+.case-mega .cm-right {
+    display: flex; flex-direction: column; gap: 10px;
+}
+.cm-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.cm-img-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 12px; overflow: hidden; box-shadow: 4px 4px 0 var(--c-green);
+}
+.cm-img-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+.cm-img-card .cm-label {
+    font-size: 0.52em; font-weight: 700; padding: 6px 8px; text-align: center;
+    background: var(--c-paper-2); color: var(--c-navy); letter-spacing: 0.03em;
+}
+.cm-big-stat {
+    background: var(--c-green); color: var(--c-paper); border-radius: 12px;
+    padding: 14px 18px; text-align: center; box-shadow: 4px 4px 0 var(--c-navy);
+}
+.cm-big-stat .num {
+    font-family: var(--font-sans); font-size: 2.2em; font-weight: 900; line-height: 0.95;
+}
+.cm-big-stat .txt {
+    font-size: 0.6em; opacity: 0.9; margin-top: 4px; line-height: 1.3;
+}
+
+.final-slide {
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; text-align: center; padding-top: 40px;
+}
+.final-slide h1 { font-size: 2.6em; }
+.final-slide .tg-link {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--c-green); color: var(--c-paper); font-family: var(--font-mono);
+    font-size: 0.6em; letter-spacing: 0.06em; padding: 14px 32px;
+    border-radius: 12px; margin-top: 1em; text-decoration: none;
+    box-shadow: 6px 6px 0 var(--c-navy); font-weight: 600;
+}
+
+/* ============ STUDENT GRID ============ */
+.student-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 0.3em;
+}
+.student-card {
+    background: var(--c-paper); border: 2px solid var(--c-navy);
+    border-radius: 12px; overflow: hidden; box-shadow: 5px 5px 0 var(--c-gold);
+}
+.student-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.student-card .s-cap {
+    font-size: 0.6em; font-weight: 700; padding: 8px 10px; color: var(--c-navy); line-height: 1.25;
+}
+.student-card .s-stat {
+    font-size: 0.5em; color: var(--c-green); padding: 0 10px 10px; font-weight: 600; line-height: 1.3;
+}
+
+.reveal .progress { color: var(--c-gold); height: 4px; }
+.reveal .controls { color: var(--c-navy); opacity: 0.4; }
+.reveal .slide-number { background: transparent; color: var(--c-navy-soft); font-family: var(--font-mono); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================ -->
+<!-- 01 · TITLE                                   -->
+<!-- ============================================ -->
+<section class="title-slide">
+  <div class="case-meta">
+    <span class="left">DOSSIER · COMMERCIAL PROPOSAL</span>
+    <span class="right">№ 01 · FOX FOOD XPLORER</span>
+  </div>
+
+  <div class="hero-banner">
+    <svg viewBox="0 0 1080 140" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%" fill="none" stroke="#14213d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3">
+      <g stroke="#c9a35f" stroke-width="0.4" opacity="0.5">
+        <line x1="0" y1="70" x2="1080" y2="70"/><line x1="270" y1="0" x2="270" y2="140"/><line x1="810" y1="0" x2="810" y2="140"/>
+      </g>
+      <g transform="translate(40 20)">
+        <line x1="30" y1="10" x2="30" y2="100"/><rect x="16" y="100" width="28" height="8" rx="2" fill="#ebdfbf"/>
+        <line x1="30" y1="35" x2="70" y2="18"/><path d="M70 18 L96 12 L98 38 Q75 52 60 42 Z" fill="#f3ead3"/>
+        <circle cx="52" cy="80" r="18" fill="#f3ead3"/><circle cx="52" cy="80" r="5" fill="#2d7a3e" stroke="none"/>
+      </g>
+      <g transform="translate(400 10)">
+        <ellipse cx="140" cy="90" rx="90" ry="28" fill="#f3ead3"/><ellipse cx="140" cy="86" rx="70" ry="20" fill="#ebdfbf"/>
+        <circle cx="120" cy="80" r="10" fill="#f3ead3"/><circle cx="155" cy="76" r="8" fill="#f3ead3"/><circle cx="135" cy="70" r="7" fill="#f3ead3"/>
+        <rect x="245" y="44" width="10" height="58" rx="3" fill="#f3ead3"/>
+        <rect x="247" y="48" width="6" height="14" fill="#2d7a3e" stroke="none"/>
+        <rect x="247" y="68" width="6" height="14" fill="#c9a35f" stroke="none"/>
+        <rect x="247" y="88" width="6" height="14" fill="#1e5a2c" stroke="none"/>
+      </g>
+      <g transform="translate(870 15)" stroke-width="1.1">
+        <circle cx="25" cy="55" r="10" fill="#f3ead3"/><circle cx="55" cy="35" r="8" fill="#f3ead3"/>
+        <circle cx="80" cy="60" r="7" fill="#f3ead3"/><circle cx="40" cy="72" r="6" fill="#f3ead3"/>
+        <line x1="33" y1="48" x2="48" y2="38"/><line x1="45" y1="66" x2="63" y2="40"/><line x1="73" y1="55" x2="62" y2="65"/><line x1="46" y1="76" x2="74" y2="64"/>
+        <text x="60" y="92" font-family="serif" font-size="9" fill="#2d7a3e" font-style="italic">IgG</text>
+        <text x="90" y="75" font-family="serif" font-size="9" fill="#2d7a3e" font-style="italic">286</text>
+      </g>
+    </svg>
+  </div>
+
+  <span class="eyebrow">Предложение по сотрудничеству</span>
+  <h1>Reels-машина для<br>Fox Food Xplorer</h1>
+  <p class="subtitle">Не вы под алгоритм. Алгоритм через вашу экспертизу.</p>
+  <div class="meta">Уля · рилсуля · июнь 2026</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 02 · QUOTE + МЫ ЭТО ИСПРАВИМ                 -->
+<!-- ============================================ -->
+<section class="quote-slide">
+  <blockquote>Самая широкая панель компонентов в России. Но о ней почти никто не знает.</blockquote>
+  <div class="fix-it">МЫ ЭТО ИСПРАВИМ</div>
+  <div class="attr">— fox food xplorer · 4 804 подписчика · 369 постов · тест на 286 антигенов</div>
+</section>
+
+<!-- ============================================ -->
+<!-- 03 · ТРИ ОШИБКИ (реальные цитаты)           -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">DIAGNOSIS</span>
+    <span class="right">SLIDE 03 / 15</span>
+  </div>
+  <span class="eyebrow">Что не так</span>
+  <h2>Почему ваш контент<br>не залетает в Reels</h2>
+
+  <div class="problem-cards">
+    <div class="problem-card">
+      <div class="p-num">Ошибка 01</div>
+      <div class="p-title">Термины</div>
+      <div class="p-quote">«Ось кишечник — мозг», «микробиота», «IgG-опосредованная реакция», «нейромедиаторы», «элиминационная диета»</div>
+      <div class="p-fix">Вы в нише давно — это ваши базовые слова. Но зритель пролистывает на третьей секунде. Убираем учебник → оставляем живой язык.</div>
+    </div>
+    <div class="problem-card">
+      <div class="p-num">Ошибка 02</div>
+      <div class="p-title">Контент для коллег</div>
+      <div class="p-quote">«На PubMed 5000+ исследований», «толерантность к потребляемым продуктам», «мультиплексный тест ELISA»</div>
+      <div class="p-fix">Посты читают эксперты, а Reels должны смотреть обычные люди. Не «как работает ELISA» → а «почему у вас акне не проходит».</div>
+    </div>
+    <div class="problem-card">
+      <div class="p-num">Ошибка 03</div>
+      <div class="p-title">Один формат — эксперт вещает</div>
+      <div class="p-quote">Все 369 постов — один и тот же подход: факт → объяснение → тест FOX. В Reels это не работает.</div>
+      <div class="p-fix">Попробуем новое: ролевки, метафоры, бытовые сценки. Найдём что подходит именно вам и откликается зрителю — и будем бить в эту точку.</div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>03 · diagnosis</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 04 · DIVIDER                                -->
+<!-- ============================================ -->
+<section class="section-divider">
+  <span class="roman-cnr">МЕТОД</span>
+  <span class="num">—</span>
+  <h1>Как я работаю</h1>
+  <p class="lede">Самая современная методика. Только проверенные истории, которые уже взлетели. Никаких гипотез.</p>
+</section>
+
+<!-- ============================================ -->
+<!-- 05 · ПОИСК ВИРУСНЫХ ИСТОРИЙ                 -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 01 · FIND</span>
+    <span class="right">SLIDE 05 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 1</span>
+  <h2>Ищу самые вирусные истории<br>по всему миру</h2>
+  <p class="tagline">Не придумываю. Нахожу что уже взлетело — и адаптирую под вас.</p>
+
+  <div class="icon-cards">
+    <div class="icon-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg></div>
+      <div class="ic-title">5 языков</div>
+      <div class="ic-desc">Русский, English, Español, Deutsch, हिन्दी — ищем там где уже взлетело</div>
+    </div>
+    <div class="icon-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="ic-title">4 площадки</div>
+      <div class="ic-desc">Instagram Reels, YouTube Shorts, TikTok, VK Клипы</div>
+    </div>
+    <div class="icon-card">
+      <div class="ic-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="ic-title">Проверка просмотров</div>
+      <div class="ic-desc">Каждый референс — с реальными цифрами. Никаких выдуманных.</div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>05 · find</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 06 · ТОЛЬКО ПРОВЕРЕННЫЕ ГИПОТЕЗЫ           -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 02 · WHY</span>
+    <span class="right">SLIDE 06 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 2</span>
+  <h2>Только проверенные гипотезы</h2>
+  <p class="tagline">Вы не полигон для экспериментов. Вы получаете то, что уже сработало.</p>
+
+  <div class="compare-duo">
+    <div class="compare-box alt">
+      <div class="c-label">Как обычно</div>
+      <div class="c-big">Человек снимает три года. Пробует форматы, крючки, темы. Один ролик наконец залетает.</div>
+      <div class="c-sub">Годы тестирования гипотез. Сотни роликов в стол. Угадывание.</div>
+    </div>
+    <div class="compare-box">
+      <div class="c-label">Как у нас</div>
+      <div class="c-big">Берём всё лучшее что уже взлетело у других. Адаптируем под ваш голос. Минуя годы тестов.</div>
+      <div class="c-sub">Сразу рабочее. Проверенные истории → ваш голос → ваш профиль.</div>
+    </div>
+  </div>
+
+  <div class="insight green-bar">
+    <span class="label">Суть.</span>
+    Мы не изобретаем велосипед. Мы ищем что уже сработало в health-нише на 5 языках — и делаем так же, только вашим голосом.
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>06 · proven</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 07 · ГОЛОС                                  -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 03 · VOICE</span>
+    <span class="right">SLIDE 07 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 3</span>
+  <h2>Адаптирую под <em>ваш</em> голос</h2>
+  <p class="tagline">Разбираю всё что у вас есть. Собираю паспорт голоса — и только потом пишу.</p>
+
+  <div class="step-cards">
+    <div class="step">
+      <div class="sn">i.</div>
+      <div class="sb">
+        <strong>369 постов Instagram</strong>
+        <span>Лексикон, обороты, метафоры. Как объясняете сложное. Какие слова ваши, а какие — нет.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">ii.</div>
+      <div class="sb">
+        <strong>12 Reels — транскрипция</strong>
+        <span>Живая речь в кадре. Ритм, паузы, интонации. Ваш устный голос, не письменный.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">iii.</div>
+      <div class="sb">
+        <strong>Telegram-канал · 2 302 подписчика</strong>
+        <span>Тон, стиль, темы. Что выбираете для постов — то же адаптируем для Reels.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">iv.</div>
+      <div class="sb">
+        <strong>Сайт + 8 лабораторий-партнёров</strong>
+        <span>Позиционирование. Ключевые преимущества теста FOX. Научная база ELISA.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>07 · voice</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 08 · 90% — ПРОБЛЕМА В ЗАГОЛОВКЕ             -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 04 · THE KEY</span>
+    <span class="right">SLIDE 08 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 4</span>
+  <h2>В 90% случаев проблема<br>Reels — это заголовок</h2>
+
+  <div class="big-stat">
+    <div class="pct">90%</div>
+    <div class="pct-label">успеха Reels — первые пять секунд</div>
+  </div>
+
+  <p style="font-size: 0.78em; margin-top: 0.6em; line-height: 1.5; color: var(--c-navy-soft);">
+    Зритель принимает решение «смотреть или пролистнуть» мгновенно. Можно написать гениальный сценарий,
+    снять красиво, идеально смонтировать. Если заголовок не зацепил — всё впустую.
+  </p>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>08 · hook-problem</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 09 · ТРИ ЗАГОЛОВКА                           -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 05 · SOLUTION</span>
+    <span class="right">SLIDE 09 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 5</span>
+  <h2>Три разных вступления<br>для каждого ролика</h2>
+  <p class="tagline">Мы не гадаем какой заголовок залетит — мы тестируем.</p>
+
+  <div class="step-cards" style="margin-top: 0.4em;">
+    <div class="step">
+      <div class="sn">1</div>
+      <div class="sb">
+        <strong>Пишем три крючка</strong>
+        <span>Разные подходы: цифра-шок, история-переворот, вопрос-вызов. Три попытки зацепить.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">2</div>
+      <div class="sb">
+        <strong>Публикуем все три</strong>
+        <span>Как Trial Reels — на холодную аудиторию. Никакого риска для профиля.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">3</div>
+      <div class="sb">
+        <strong>Смотрим просмотры</strong>
+        <span>Победитель — тот где самый высокий досмотр. Не наше мнение — цифры.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">4</div>
+      <div class="sb">
+        <strong>Лучший → в профиль</strong>
+        <span>Победитель идёт в основной аккаунт и на все площадки. С уже подтверждённой эффективностью.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>09 · three-hooks</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 10 · TRIAL REELS                            -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 06 · TEST</span>
+    <span class="right">SLIDE 10 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 6</span>
+  <h2>Trial Reels — тест<br>на холодной аудитории</h2>
+
+  <div class="compare-duo">
+    <div class="compare-box alt">
+      <div class="c-label">Без теста</div>
+      <div class="c-big">Публикуете в профиль. Если крючок не сработал — ролик тонет. И алгоритм запоминает.</div>
+      <div class="c-sub">Нет права на ошибку.</div>
+    </div>
+    <div class="compare-box">
+      <div class="c-label">С Trial Reels</div>
+      <div class="c-big">Ролик видят только незнакомые люди. Подписчики — нет. Чистая статистика без риска.</div>
+      <div class="c-sub">Тестируем → выбираем победителя → только он в профиль.</div>
+    </div>
+  </div>
+
+  <div class="insight green-bar">
+    <span class="label">Итог.</span>
+    Trial Reels — это страховка. Вы не рискуете репутацией. Вы получаете данные. И публикуете только то, что точно сработало.
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>10 · trial</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 11 · АНАЛИТИКА + ВСЕ ПЛОЩАДКИ               -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">STEP 07 · DEPLOY</span>
+    <span class="right">SLIDE 11 / 15</span>
+  </div>
+  <span class="eyebrow">Шаг 7</span>
+  <h2>Лучший вариант —<br>в профиль и на все площадки</h2>
+  <p class="tagline">Победитель по просмотрам расходится везде. Один съём — четыре платформы.</p>
+
+  <div class="platform-row" style="margin-top: 0.6em;">
+    <div class="plat-item">
+      <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg></div>
+      <div class="pi-name">Instagram<br>Reels</div>
+    </div>
+    <div class="plat-item">
+      <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.94 29.94 0 0 0 1 12a29.94 29.94 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29.94 29.94 0 0 0 23 12a29.94 29.94 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></div>
+      <div class="pi-name">YouTube<br>Shorts</div>
+    </div>
+    <div class="plat-item">
+      <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 L12 22 M2 12 L22 12"/><path d="M12 2 C8 4 2 8 2 12 C2 16 8 20 12 22"/><path d="M12 2 C16 4 22 8 22 12 C22 16 16 20 12 22"/></svg></div>
+      <div class="pi-name">TikTok</div>
+    </div>
+    <div class="plat-item">
+      <div class="pi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="1" width="22" height="22" rx="3"/><path d="M5 8 L8 15 L11 8 L14 15 L17 8 L19 18 L5 18 Z" fill="currentColor" fill-opacity="0.3"/></svg></div>
+      <div class="pi-name">VK Клипы</div>
+    </div>
+  </div>
+
+  <div class="insight green-bar" style="margin-top: 14px;">
+    <span class="label">Почему все.</span>
+    Разные площадки — разные алгоритмы. Что не зашло в Reels может набрать 100K на YouTube Shorts. Мы не гадаем где выстрелит — мы загружаем везде.
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>11 · deploy</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 12 · ПОЧЕМУ ЭТО РАБОТАЕТ                    -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">WHY THIS WORKS</span>
+    <span class="right">SLIDE 12 / 15</span>
+  </div>
+  <span class="eyebrow">Метод</span>
+  <h2>Почему это самая<br>работающая схема</h2>
+
+  <div class="step-cards" style="margin-top: 0.6em;">
+    <div class="step">
+      <div class="sn">1</div>
+      <div class="sb">
+        <strong>Гениальные референсы</strong>
+        <span>Не гипотезы. Истории которые уже протестированы и взлетели. Ищем по всему миру на 5 языках.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">2</div>
+      <div class="sb">
+        <strong>Ваш голос</strong>
+        <span>Чужая история — ваши слова, обороты, интонации. Зритель слышит эксперта, а не перевод.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">3</div>
+      <div class="sb">
+        <strong>Три заголовка</strong>
+        <span>90% успеха — первые 5 секунд. Не угадываем — тестируем три разных вступления.</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="sn">4</div>
+      <div class="sb">
+        <strong>Все площадки + аналитика</strong>
+        <span>Один съём — четыре платформы. Цифры каждые 48 часов. Улучшаем, а не бросаем.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>12 · why</span>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 13 · DIVIDER                                -->
+<!-- ============================================ -->
+<section class="section-divider">
+  <span class="roman-cnr">ИТОГ</span>
+  <span class="num">—</span>
+  <h1>Что вы<br>получаете</h1>
+  <p class="lede">Конкретика первого месяца — без размытых формулировок.</p>
+</section>
+
+<!-- ============================================ -->
+<!-- 14 · DELIVERABLES                           -->
+<!-- ============================================ -->
+<section>
+  <div class="case-meta">
+    <span class="left">DELIVERABLES</span>
+    <span class="right">SLIDE 14 / 15</span>
+  </div>
+  <span class="eyebrow">Итог</span>
+  <h2>Что вы получаете</h2>
+
+  <div class="delivery-grid">
+    <div class="del-card">
+      <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"><path d="M5 4 L19 4 L19 20 L5 20 Z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15" x2="13" y2="15"/></svg></div>
+      <div class="dt">
+        <strong>Сценарии вашим голосом</strong>
+        <span>На основе вирусных референсов. С опорой на науку — PubMed, не мифы.</span>
+      </div>
+    </div>
+    <div class="del-card">
+      <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="6" width="14" height="12" rx="1.5"/><path d="M17 10 L21 8 L21 16 L17 14 Z" fill="#f3ead3"/><circle cx="9" cy="12" r="3"/></svg></div>
+      <div class="dt">
+        <strong>Полный продакшн</strong>
+        <span>Монтаж, обложки, музыка, субтитры. Адаптация под все площадки.</span>
+      </div>
+    </div>
+    <div class="del-card">
+      <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><line x1="15.5" y1="15.5" x2="20" y2="20"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+      <div class="dt">
+        <strong>Поиск тем каждую неделю</strong>
+        <span>Research вирусного в health на 5 языках. С проверкой реальных просмотров.</span>
+      </div>
+    </div>
+    <div class="del-card">
+      <div class="di"><svg viewBox="0 0 24 24" fill="none" stroke="#f3ead3" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M7 17 L11 13 L13 15 L17 9"/><circle cx="7" cy="17" r="1.2" fill="#f3ead3"/><circle cx="17" cy="9" r="1.2" fill="#f3ead3"/></svg></div>
+      <div class="dt">
+        <strong>Аналитика после каждой публикации</strong>
+        <span>Trial Reels → статистика → лучший в профиль + все площадки.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="from-you">
+    <div class="label">От вас понадобится</div>
+    <ul>
+      <li>~2 часа в неделю на съёмку</li>
+      <li>Фактчек сценариев</li>
+      <li>Созвон раз в две недели</li>
+    </ul>
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>14 · deliverables</span>
+  </div>
+</section>
+
+
+
+<!-- ============================================ -->
+<!-- 15 · FINAL: @REELSULY                         -->
+<!-- ============================================ -->
+<section class="final-slide">
+  <div class="case-meta">
+    <span class="left">DOSSIER · COMMERCIAL PROPOSAL</span>
+    <span class="right">№ 01 · FOX FOOD XPLORER</span>
+  </div>
+
+  <span class="eyebrow">Портфолио и контакт</span>
+  <h1>Больше кейсов —<br>в Telegram</h1>
+  <p class="tagline" style="text-align: center; max-width: 620px; margin: 0.3em auto;">
+    Отзывы, цифры, до/после, разборы роликов, результаты студентов Reels-клуба.
+  </p>
+
+  <a class="tg-link" href="https://t.me/reelsuly" target="_blank">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21.5 3.5L2.5 9.8L10.3 13.6M21.5 3.5L13.7 20.2L10.3 13.6M21.5 3.5L10.3 13.6M10.3 13.6V20.2L13.7 17.4M10.3 13.6L13.7 17.4"/></svg>
+    @reelsuly
+  </a>
+
+  <div style="margin-top: 1.6em; font-family: var(--font-serif); font-style: italic; font-size: 1.1em; color: var(--c-navy-soft);">
+    Уля · рилсуля · июнь 2026
+  </div>
+
+  <div class="footer-line">
+    <span>Reels-машина · FOX</span>
+    <span>15 · contact</span>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+Reveal.initialize({
+    hash: true, slideNumber: 'c/t', transition: 'fade',
+    controls: true, progress: true, center: false,
+    width: 1280, height: 720, margin: 0
+});
+</script>
+</body>
+</html>
